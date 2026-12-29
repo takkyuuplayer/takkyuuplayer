@@ -13,10 +13,10 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Generate stats card
-        uses: readme-tools/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@v2.1.1
         with:
           card: stats
           options: username=${{ github.repository_owner }}&show_icons=true
@@ -34,7 +34,7 @@ jobs:
           echo "exclude_repo=$excluded" >> "$GITHUB_OUTPUT"
 
       - name: Generate top languages card
-        uses: readme-tools/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@v2.1.1
         with:
           card: top-langs
           options: username=${{ github.repository_owner }}&layout=compact&card_width=400&langs_count=6&custom_title=Languages%20%28Non-Archived%20Repos%29&exclude_repo=${{ steps.archived-repos.outputs.exclude_repo }}
